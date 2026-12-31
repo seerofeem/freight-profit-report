@@ -11,7 +11,7 @@
 <body><div id="gate"><form><h1>Отчёт закрыт паролем</h1><p>Внутри финансовые данные компании. Пароль пришёл вместе со ссылкой.</p><label for="pw">Пароль</label><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required><button>Открыть отчёт</button><p id="msg" role="status"></p></form></div><div id="app"></div>
 <script>const f=document.querySelector('form'),msg=document.getElementById('msg');let busy=false;
 f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;msg.textContent='Открываю…';try{
-const r=await fetch('report.bin');if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());
+const r=await fetch('report.bin',{cache:'no-cache'});if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());
 const pw=document.getElementById('pw').value.toLowerCase().replace(/[^a-z0-9]/g,'');
 const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
